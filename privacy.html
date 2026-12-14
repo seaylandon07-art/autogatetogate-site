@@ -21,6 +21,21 @@
 .doc.legal th, .doc.legal td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-top: 1px solid var(--line); }
 .doc.legal th { color: var(--paper); font-weight: 700; }
 .doc.legal td:first-child { min-width: 9em; }
+.doc.legal details { border-top: 1px solid var(--line); padding: 4px 0; }
+.doc.legal details:last-of-type { border-bottom: 1px solid var(--line); }
+.doc.legal summary { cursor: pointer; padding: 12px 0; font-weight: 700; color: var(--paper); list-style: none; }
+.doc.legal summary::-webkit-details-marker { display: none; }
+.doc.legal summary::before { content: "+"; display: inline-block; width: 1.4em; color: var(--cyan); font-family: var(--mono); }
+.doc.legal details[open] > summary::before { content: "–"; }
+.doc.legal details > :not(summary) { font-size: 14.5px; }
+@media (max-width: 700px) {
+  .doc.legal table.sum thead { display: none; }
+  .doc.legal table.sum, .doc.legal table.sum tbody, .doc.legal table.sum tr, .doc.legal table.sum td { display: block; width: auto; }
+  .doc.legal table.sum tr { padding: 12px 0; border-top: 1px solid var(--line); }
+  .doc.legal table.sum td { border: 0; padding: 2px 0; }
+  .doc.legal table.sum td:first-child { font-size: 16px; padding-bottom: 6px; }
+  .doc.legal table.sum td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--cyan); font-family: var(--mono); font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -55,172 +70,115 @@ billing data.</p>
 </ul>
 </article>
 <article>
-<h2>Why GateToGate sends a problem report</h2>
-<p>GateToGate flies a complete flight on its own, at thousands of airports, in every kind of weather, on PCs set up in
-thousands of different ways. We can't test all of that ourselves. A hard landing at one airport, a taxi route that gets
-stuck at one gate, a setup step that many people miss: we only find out when the flights tell us.</p>
-<p>So the report is about <strong>the flight, not about you</strong>. It says which airport and runway, which phase the flight reached, what
-the after-flight analysis found, and which warnings came up. With that we can replay the situation, find the cause and fix it
-in the next update. The more flights report, the faster GateToGate gets better for everyone. A report with no detail ("a
-flight ended early somewhere") can't be fixed.</p>
-<p>That is also why it is <strong>on by default</strong>: most problems are never reported by hand. If you'd rather not send it, turn it off.
-GateToGate works exactly the same.</p>
-<h3>Where the report is off until you turn it on</h3>
-<p>In these countries the problem report is <strong>off until you turn it on</strong> in Settings → Advanced → Problem reports:</p>
-<ul>
-<li>the member states of the European Union: Austria (AT), Belgium (BE), Bulgaria (BG), Croatia (HR), Cyprus (CY),
-  Czechia (CZ), Denmark (DK), Estonia (EE), Finland (FI), France (FR), Germany (DE), Greece (GR),
-  Hungary (HU), Ireland (IE), Italy (IT), Latvia (LV), Lithuania (LT), Luxembourg (LU), Malta (MT),
-  the Netherlands (NL), Poland (PL), Portugal (PT), Romania (RO), Slovakia (SK), Slovenia (SI), Spain (ES)
-  and Sweden (SE);</li>
-<li>Iceland (IS), Liechtenstein (LI) and Norway (NO);</li>
-<li>the United Kingdom (GB) and Switzerland (CH).</li>
-</ul>
-<p>Everywhere else it is on until you turn it off.</p>
-<p>GateToGate takes your country from the <strong>"Country or region" setting of your Windows account</strong> (Windows Settings → Time &amp;
-language → Language &amp; region). It reads that setting on your PC each time it starts. It does not look up where you are,
-and your country is <strong>not sent</strong> to us or to anyone else: it is not part of the problem report or of any other request.
-A country changed in Windows counts from the next time GateToGate starts. If Windows gives no country (a region such as
-"World", for example, or a Windows that cannot tell), GateToGate treats that like the countries above: off until you turn
-it on.</p>
-<p>Only your own switch turns the report on: no update and no reset of the settings does. If your country is one of those
-above and you had made no choice in Settings, version 1.6.89 stops sending the report, does not register new flights for
-it, and deletes a report that was still waiting, unsent. If you had turned it on (or off) yourself, your choice stays.</p>
-</article>
-<article>
-<h2>What GateToGate stores on your PC</h2>
-<div class="tbl"><table>
+<h2>What leaves your PC</h2>
+<div class="tbl"><table class="sum">
 <thead>
 <tr>
 <th>What</th>
-<th>Where</th>
-<th>Contains</th>
+<th>Goes to</th>
+<th>When</th>
+<th>What it holds</th>
+<th>Off switch</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Settings</td>
-<td><code>settings.json</code> in the install folder</td>
-<td>your choices, including your SimBrief username if entered, whether the update check and the problem report are on</td>
+<td data-label="What"><strong>Problem report</strong></td>
+<td data-label="Goes to">our report server</td>
+<td data-label="When">after each flight</td>
+<td data-label="What it holds">details about the flight, never about you (see below)</td>
+<td data-label="Off switch">Settings → Advanced → Problem reports</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>logs\session_*</code> folders and zips (kept for a limited number of sessions, then deleted automatically)</td>
-<td>what happened in each session: aircraft title and file path, flight plan (airports, route, gate), positions and flight data (telemetry), the commands GateToGate sent, warnings, the settings (including the SimBrief username), Windows folder paths (which can contain your Windows user name), the two-letter code of your Windows country or region, versions of Windows, .NET, MSFS and SimConnect; an empty <code>.reported</code> file marks a session whose problem report was sent, so it is never sent twice</td>
+<td data-label="What"><strong>Update check</strong></td>
+<td data-label="Goes to">autogatetogate.com</td>
+<td data-label="When">once a day</td>
+<td data-label="What it holds">a request for a small version file, nothing about you</td>
+<td data-label="Off switch">Settings → Updates</td>
 </tr>
 <tr>
-<td>Flight reports</td>
-<td><code>reports\</code> and <code>reports\history.csv</code></td>
-<td>one page per flight: route, times, fuel, landing figures</td>
+<td data-label="What"><strong>License check</strong></td>
+<td data-label="Goes to">Gumroad</td>
+<td data-label="When">when you activate, then about once a week</td>
+<td data-label="What it holds">your license key and the product ID</td>
+<td data-label="Off switch">needed to confirm your purchase</td>
 </tr>
 <tr>
-<td>License activation</td>
-<td><code>gumroad-licence.dat</code> next to the settings, encrypted for your Windows account; a marker in <code>%ProgramData%\GateToGate\activations</code></td>
-<td>your license key and when it was last checked; the marker is a hash of the key and this PC's machine code, never the key itself</td>
+<td data-label="What"><strong>Weather</strong></td>
+<td data-label="Goes to">aviationweather.gov</td>
+<td data-label="When">during a flight</td>
+<td data-label="What it holds">the two airports' ICAO codes</td>
+<td data-label="Off switch">–</td>
 </tr>
 <tr>
-<td>Favourites, presets</td>
-<td>next to the settings</td>
-<td>trips you saved</td>
+<td data-label="What"><strong>Your flight plan</strong></td>
+<td data-label="Goes to">SimBrief (Navigraph)</td>
+<td data-label="When">only if you enter your SimBrief username</td>
+<td data-label="What it holds">your SimBrief username, to fetch your latest plan</td>
+<td data-label="Off switch">leave the username empty</td>
 </tr>
 <tr>
-<td>A problem report not sent yet</td>
-<td><code>report-outbox.json</code> next to the settings</td>
-<td>only while a report waits: for at most 3 flights the session folder's name (it carries the local date and time the session started), the GateToGate version that flew it, whether a send was tried, and for a flight analysed while closing or kept for one more try the report itself, exactly as Settings shows it; a one-line note on a send made while closing. Never your SimBrief username or a file path. A flight is removed before its report is sent; the file is emptied when you turn problem reports off and deleted on uninstall. There is no second copy: an update's backup of the program folder (<code>backup\</code>) leaves this file out, and a copy that an update made by version 1.6.88 put there is deleted the next time GateToGate starts</td>
+<td data-label="What"><strong>Voices</strong></td>
+<td data-label="Goes to">ElevenLabs</td>
+<td data-label="When">only if you choose ElevenLabs and add your own key</td>
+<td data-label="What it holds">the text of each spoken line and your key</td>
+<td data-label="Off switch">use the Windows voices</td>
 </tr>
 <tr>
-<td>The updater's backup (only after an update made with the GateToGate updater)</td>
-<td><code>backup\&lt;version&gt;\</code> in the install folder: one folder per replaced version; the newest 2 are kept, older ones are deleted by the next update</td>
-<td>a copy of everything in the install folder as it was before that update, so the update can be undone — except the logs, the flight reports, the voice cache, the flown terrain, earlier backups and a problem report that waits to be sent (<code>report-outbox.json</code> is never copied). So it holds the previous version's program files and aircraft profiles and the files that lie next to them: <code>settings.json</code> (with your SimBrief username if entered) and any <code>settings.json.broken-*</code> copies, the license files (<code>gumroad-licence.dat</code>, encrypted for your Windows account; <code>licence.json</code> and <code>licence-state.json</code> if you have them), <code>elevenlabs.key</code> (encrypted, only if you entered a key) and <code>favourites.json</code>. Undoing an update puts back the program files only, never these copies of your files. Never sent anywhere</td>
-</tr>
-<tr>
-<td>Flown terrain</td>
-<td><code>terrain\flown.bin</code> in GateToGate's data folder</td>
-<td>the simulator's ground elevation along the routes flown, without times or identifiers, though the cells themselves show where you have flown; read on later flights; never sent anywhere (delete the file to forget it)</td>
-</tr>
-<tr>
-<td>ElevenLabs key (only if you enter one)</td>
-<td><code>elevenlabs.key</code> next to the settings</td>
-<td>your ElevenLabs API key, encrypted for your Windows account; never in the logs</td>
-</tr>
-<tr>
-<td>Voice cache (ElevenLabs only)</td>
-<td><code>%LOCALAPPDATA%\GateToGate\voicecache</code></td>
-<td>audio of lines already spoken (file names are hashes), at most 200 MB by default</td>
-</tr>
-<tr>
-<td>App window</td>
-<td><code>%LOCALAPPDATA%\GateToGate\window</code></td>
-<td>the window's own browser profile (size, position); nothing shared with your browser</td>
+<td data-label="What"><strong>Logs</strong></td>
+<td data-label="Goes to">whoever you send them to</td>
+<td data-label="When">only when you press Send logs and send the zip yourself</td>
+<td data-label="What it holds">that session's logs</td>
+<td data-label="Off switch">–</td>
 </tr>
 </tbody>
 </table></div>
-<p>None of this leaves your PC unless you send it. Uninstalling asks whether to delete it (the updater's backups go with
-that choice; if you keep your data, the <code>backup\</code> folder stays until you delete it).</p>
+<p>Nothing else leaves your PC.</p>
 </article>
 <article>
-<h2>What GateToGate sends, and to whom</h2>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>When</th>
-<th>To</th>
-<th>What is sent</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>When you activate your license key, then about once a week</td>
-<td>Gumroad (<code>api.gumroad.com</code>)</td>
-<td>your license key and the GateToGate product id</td>
-<td>to confirm your purchase</td>
-</tr>
-<tr>
-<td>You entered a SimBrief username (Settings)</td>
-<td>SimBrief / Navigraph (<code>www.simbrief.com</code>)</td>
-<td>your SimBrief username or pilot ID, in a request for your latest flight plan</td>
-<td>to load your own flight plan; Navigraph's privacy policy applies to their side</td>
-</tr>
-<tr>
-<td>During a flight</td>
-<td>aviationweather.gov</td>
-<td>the departure and destination airports' ICAO codes</td>
-<td>real-world weather reports for the two airports</td>
-</tr>
-<tr>
-<td><strong>Once a day, unless you turn it off</strong> (Settings → Updates → "Check for a new version once a day")</td>
-<td><code>autogatetogate.com</code></td>
-<td>a request for a small version file: your IP address and "GateToGate/&lt;version&gt;" as the browser name, as with any web request. No ID, no settings</td>
-<td>to tell you when a new version is out; nothing is downloaded or installed</td>
-</tr>
-<tr>
-<td><strong>After each flight, unless you turn it off; in the countries listed above, only if you turn it on</strong> (Settings → Advanced → Problem reports)</td>
-<td>our report server (<code>reports.autogatetogate.com</code>)</td>
-<td>one anonymous problem report — every field is listed below. If GateToGate closes before it is sent (for example with the simulator), it is sent while closing or the next time GateToGate starts. If a send certainly did not arrive (no connection, server busy), it is tried once more, at the next start or after your next flight. Turning problem reports off deletes a waiting report unsent and cancels one being sent at that moment</td>
-<td>to find and fix the problems that happen in real flights</td>
-</tr>
-<tr>
-<td><strong>Only if you choose the ElevenLabs voice engine and enter your own API key</strong> (Settings → Voice)</td>
-<td>ElevenLabs (<code>api.elevenlabs.io</code>)</td>
-<td>the text of each line to be spoken (callouts, PAs with your destination and flight number, ATC lines with your callsign, airports, runways, frequencies), the chosen voice and model, your API key in the request header</td>
-<td>to turn the lines into speech under your own ElevenLabs account; ElevenLabs' privacy policy applies to their side</td>
-</tr>
-<tr>
-<td>You press <strong>Send logs</strong> and attach the zip to a message to us</td>
-<td>whoever you send it to</td>
-<td>the session's logs and its analysis (see "Logs" above)</td>
-<td>support</td>
-</tr>
-<tr>
-<td>The launcher and the live dashboard</td>
-<td>your own PC only (<code>localhost</code>)</td>
-<td>nothing leaves the PC; they are not reachable from your network</td>
-<td>the app window and the in-sim panel</td>
-</tr>
-</tbody>
-</table></div>
-<h3>The anonymous problem report — every field</h3>
+<h2>The problem report, in plain words</h2>
+<p><strong>What's in it:</strong> the airports, runways, stand and procedures of the flight, and the aircraft; how far the flight got and how it ended; the problems the after-flight analysis found and the warnings that came up; figures like distance, flight time, landing rate and fuel used. Around each serious moment (a hard landing, the autopilot refusing to engage, a go-around and the like) it also holds the log lines and the aircraft's figures (speed, altitude, autopilot modes) from those few seconds, plus a short timeline of the whole flight.</p>
+<p><strong>What's never in it:</strong> your name, e-mail, SimBrief or Windows user name, PC name, license key or any other ID; file paths; GPS positions; clock times or dates; audio. Every text is cleaned before it is sent, and a text that can't be cleaned isn't sent.</p>
+<p><strong>Why it's on by default:</strong> GateToGate flies at thousands of airports, in every kind of weather, on PCs set up in thousands of different ways, and most problems are never reported by hand. The report lets us replay what went wrong and fix it in the next update. If you'd rather not send it, turn it off: GateToGate works exactly the same.</p>
+<p><strong>Where it's off until you turn it on:</strong> the European Union, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland. GateToGate reads your country from your Windows region setting on your PC. Your country is never sent. If Windows doesn't give a country, the report stays off until you turn it on.</p>
+<p><strong>On our side:</strong> reports are stored with the day and minute they arrived, and nothing else: no IP address and no identifier, so they can't be linked to you or to each other. They're deleted after 365 days. Completed flights also add to anonymous totals (number of flights, distance, landings, block time) that we may show on this website.</p>
+<p>Settings → Advanced → Problem reports shows your last report word for word.</p>
+</article>
+<article>
+<h2>What we do with data we receive</h2>
+<ul>
+<li><strong>Problem reports:</strong> used to find, reproduce and fix problems, and to see which problems happen how often on which
+  version. Never sold, never shared, never used for advertising.</li>
+<li><strong>Logs you send us:</strong> used only to answer your support request and improve GateToGate, kept only as long as we need them
+  for that, and deleted if you ask. A recorded flight we want to keep as an automated test is first stripped of personal
+  data (Windows user name, SimBrief username).</li>
+<li><strong>Update-check requests:</strong> not stored by us.</li>
+<li><strong>License data:</strong> your purchase (name, e-mail, order) is held by Gumroad; we see it there to help with license questions.</li>
+<li>We don't sell or share personal data, and don't use it for advertising.</li>
+</ul>
+</article>
+<article>
+<h2>Your choices and rights</h2>
+<ul>
+<li><strong>Problem reports:</strong> Settings → Advanced → Problem reports, on or off. Turning them off also deletes a report that's still waiting to be sent.</li>
+<li><strong>Update check:</strong> Settings → Updates, off.</li>
+<li><strong>SimBrief and ElevenLabs:</strong> only used if you enter your user name or key.</li>
+</ul>
+<p>With those off, GateToGate only contacts Gumroad (the license check) and aviationweather.gov (public weather).</p>
+<p>To ask what we hold about you, or to have it corrected or deleted, write to <strong>support@autogatetogate.com</strong>. You can also object to its use. If you're in the EU, the EEA, the UK or Switzerland, you can also complain to your data-protection authority.</p>
+</article>
+<article>
+<h2>Third parties</h2>
+<p>SimBrief is a Navigraph service; Navigraph's own privacy policy covers requests to SimBrief. ElevenLabs (optional voice
+engine, your own account) processes the text of spoken lines under its own terms and privacy policy. Gumroad processes
+payments and license checks under its own privacy policy. Cloudflare hosts the report server. FlyByWire and Microsoft / Asobo
+receive nothing from GateToGate; GateToGate only talks to their software on your PC through the simulator.</p>
+</article>
+<article>
+<h2>Technical details</h2>
+<p>The full detail, for anyone who wants it.</p>
+<details>
+<summary>Every field in the problem report</summary>
 <p>Settings → Advanced → Problem reports shows the exact report: your last flight's, or an example before your first flight. It
 is built from a fixed list of fields; anything else is dropped by the program, and the server refuses anything that isn't on
 the same list.</p>
@@ -373,48 +331,168 @@ and no identifier, so reports can't be linked to a person or to each other. Repo
 part with them. Your IP
 address is seen by the server's host (Cloudflare) as part of the web request, as with any website; we don't store it.
 Completed flights also add to anonymous totals (the number of flights, and their distance, landings and block time from <code>stats</code>) that we may show on the website.</p>
-</article>
-<article>
-<h2>What we do with data we receive</h2>
+</details>
+<details>
+<summary>Everything GateToGate stores on your PC</summary>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings</td>
+<td><code>settings.json</code> in the install folder</td>
+<td>your choices, including your SimBrief username if entered, whether the update check and the problem report are on</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>logs\session_*</code> folders and zips (kept for a limited number of sessions, then deleted automatically)</td>
+<td>what happened in each session: aircraft title and file path, flight plan (airports, route, gate), positions and flight data (telemetry), the commands GateToGate sent, warnings, the settings (including the SimBrief username), Windows folder paths (which can contain your Windows user name), the two-letter code of your Windows country or region, versions of Windows, .NET, MSFS and SimConnect; an empty <code>.reported</code> file marks a session whose problem report was sent, so it is never sent twice</td>
+</tr>
+<tr>
+<td>Flight reports</td>
+<td><code>reports\</code> and <code>reports\history.csv</code></td>
+<td>one page per flight: route, times, fuel, landing figures</td>
+</tr>
+<tr>
+<td>License activation</td>
+<td><code>gumroad-licence.dat</code> next to the settings, encrypted for your Windows account; a marker in <code>%ProgramData%\GateToGate\activations</code></td>
+<td>your license key and when it was last checked; the marker is a hash of the key and this PC's machine code, never the key itself</td>
+</tr>
+<tr>
+<td>Favourites, presets</td>
+<td>next to the settings</td>
+<td>trips you saved</td>
+</tr>
+<tr>
+<td>A problem report not sent yet</td>
+<td><code>report-outbox.json</code> next to the settings</td>
+<td>only while a report waits: for at most 3 flights the session folder's name (it carries the local date and time the session started), the GateToGate version that flew it, whether a send was tried, and for a flight analysed while closing or kept for one more try the report itself, exactly as Settings shows it; a one-line note on a send made while closing. Never your SimBrief username or a file path. A flight is removed before its report is sent; the file is emptied when you turn problem reports off and deleted on uninstall. There is no second copy: an update's backup of the program folder (<code>backup\</code>) leaves this file out</td>
+</tr>
+<tr>
+<td>The updater's backup (only after an update made with the GateToGate updater)</td>
+<td><code>backup\&lt;version&gt;\</code> in the install folder: one folder per replaced version; the newest 2 are kept, older ones are deleted by the next update</td>
+<td>a copy of everything in the install folder as it was before that update, so the update can be undone — except the logs, the flight reports, the voice cache, the flown terrain, earlier backups and a problem report that waits to be sent (<code>report-outbox.json</code> is never copied). So it holds the previous version's program files and aircraft profiles and the files that lie next to them: <code>settings.json</code> (with your SimBrief username if entered) and any <code>settings.json.broken-*</code> copies, the license files (<code>gumroad-licence.dat</code>, encrypted for your Windows account; <code>licence.json</code> and <code>licence-state.json</code> if you have them), <code>elevenlabs.key</code> (encrypted, only if you entered a key) and <code>favourites.json</code>. Undoing an update puts back the program files only, never these copies of your files. Never sent anywhere</td>
+</tr>
+<tr>
+<td>Flown terrain</td>
+<td><code>terrain\flown.bin</code> in GateToGate's data folder</td>
+<td>the simulator's ground elevation along the routes flown, without times or identifiers, though the cells themselves show where you have flown; read on later flights; never sent anywhere (delete the file to forget it)</td>
+</tr>
+<tr>
+<td>ElevenLabs key (only if you enter one)</td>
+<td><code>elevenlabs.key</code> next to the settings</td>
+<td>your ElevenLabs API key, encrypted for your Windows account; never in the logs</td>
+</tr>
+<tr>
+<td>Voice cache (ElevenLabs only)</td>
+<td><code>%LOCALAPPDATA%\GateToGate\voicecache</code></td>
+<td>audio of lines already spoken (file names are hashes), at most 200 MB by default</td>
+</tr>
+<tr>
+<td>App window</td>
+<td><code>%LOCALAPPDATA%\GateToGate\window</code></td>
+<td>the window's own browser profile (size, position); nothing shared with your browser</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of this leaves your PC unless you send it. Uninstalling asks whether to delete it (the updater's backups go with
+that choice; if you keep your data, the <code>backup\</code> folder stays until you delete it).</p>
+</details>
+<details>
+<summary>Every connection, in full</summary>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>To</th>
+<th>What is sent</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When you activate your license key, then about once a week</td>
+<td>Gumroad (<code>api.gumroad.com</code>)</td>
+<td>your license key and the GateToGate product id</td>
+<td>to confirm your purchase</td>
+</tr>
+<tr>
+<td>You entered a SimBrief username (Settings)</td>
+<td>SimBrief / Navigraph (<code>www.simbrief.com</code>)</td>
+<td>your SimBrief username or pilot ID, in a request for your latest flight plan</td>
+<td>to load your own flight plan; Navigraph's privacy policy applies to their side</td>
+</tr>
+<tr>
+<td>During a flight</td>
+<td>aviationweather.gov</td>
+<td>the departure and destination airports' ICAO codes</td>
+<td>real-world weather reports for the two airports</td>
+</tr>
+<tr>
+<td><strong>Once a day, unless you turn it off</strong> (Settings → Updates → "Check for a new version once a day")</td>
+<td><code>autogatetogate.com</code></td>
+<td>a request for a small version file: your IP address and "GateToGate/&lt;version&gt;" as the browser name, as with any web request. No ID, no settings</td>
+<td>to tell you when a new version is out; nothing is downloaded or installed</td>
+</tr>
+<tr>
+<td><strong>After each flight, unless you turn it off; in the countries listed above, only if you turn it on</strong> (Settings → Advanced → Problem reports)</td>
+<td>our report server (<code>reports.autogatetogate.com</code>)</td>
+<td>one anonymous problem report — every field is listed below. If GateToGate closes before it is sent (for example with the simulator), it is sent while closing or the next time GateToGate starts. If a send certainly did not arrive (no connection, server busy), it is tried once more, at the next start or after your next flight. Turning problem reports off deletes a waiting report unsent and cancels one being sent at that moment</td>
+<td>to find and fix the problems that happen in real flights</td>
+</tr>
+<tr>
+<td><strong>Only if you choose the ElevenLabs voice engine and enter your own API key</strong> (Settings → Voice)</td>
+<td>ElevenLabs (<code>api.elevenlabs.io</code>)</td>
+<td>the text of each line to be spoken (callouts, PAs with your destination and flight number, ATC lines with your callsign, airports, runways, frequencies), the chosen voice and model, your API key in the request header</td>
+<td>to turn the lines into speech under your own ElevenLabs account; ElevenLabs' privacy policy applies to their side</td>
+</tr>
+<tr>
+<td>You press <strong>Send logs</strong> and attach the zip to a message to us</td>
+<td>whoever you send it to</td>
+<td>the session's logs and its analysis (see "Logs" above)</td>
+<td>support</td>
+</tr>
+<tr>
+<td>The launcher and the live dashboard</td>
+<td>your own PC only (<code>localhost</code>)</td>
+<td>nothing leaves the PC; they are not reachable from your network</td>
+<td>the app window and the in-sim panel</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>Countries, and how your choice is kept</summary>
+<p>In these countries the problem report is <strong>off until you turn it on</strong>:</p>
 <ul>
-<li><strong>Problem reports:</strong> used to find, reproduce and fix problems, and to see which problems happen how often on which
-  version. Never sold, never shared, never used for advertising.</li>
-<li><strong>Logs you send us:</strong> used only to answer your support request and improve GateToGate, kept only as long as we need them
-  for that, and deleted if you ask. A recorded flight we want to keep as an automated test is first stripped of personal
-  data (Windows user name, SimBrief username).</li>
-<li><strong>Update-check requests:</strong> not stored by us.</li>
-<li><strong>License data:</strong> your purchase (name, e-mail, order) is held by Gumroad; we see it there to help with license questions.</li>
-<li>We don't sell or share personal data, and don't use it for advertising.</li>
+<li>the member states of the European Union: Austria (AT), Belgium (BE), Bulgaria (BG), Croatia (HR), Cyprus (CY),
+  Czechia (CZ), Denmark (DK), Estonia (EE), Finland (FI), France (FR), Germany (DE), Greece (GR),
+  Hungary (HU), Ireland (IE), Italy (IT), Latvia (LV), Lithuania (LT), Luxembourg (LU), Malta (MT),
+  the Netherlands (NL), Poland (PL), Portugal (PT), Romania (RO), Slovakia (SK), Slovenia (SI), Spain (ES)
+  and Sweden (SE);</li>
+<li>Iceland (IS), Liechtenstein (LI) and Norway (NO);</li>
+<li>the United Kingdom (GB) and Switzerland (CH).</li>
 </ul>
-</article>
-<article>
-<h2>Your choices and rights</h2>
-<ul>
-<li><strong>Problem reports:</strong> Settings → Advanced → Problem reports → on or off. Turning them off deletes a report still waiting,
-  unsent.
-  If <code>settings.json</code> cannot be read when GateToGate starts (a typo in a hand edit, for example <code>"false"</code> in quotes), it is
-  replaced by the default settings, but the defaults never decide about problem reports for you: if the unreadable file
-  still says they are off, they stay off. Otherwise nothing is sent in that run and a waiting report is kept, neither
-  sent nor deleted, until you choose on or off in Settings; without a choice the default for your country (on, or off
-  in the countries listed above) applies again from the next start. GateToGate tells you when this happens.</li>
-<li><strong>Update check:</strong> Settings → Updates → off.</li>
-<li><strong>SimBrief, ElevenLabs:</strong> only used if you enter your user name or key.</li>
-</ul>
-<p>With those off, GateToGate contacts only Gumroad (the license check) and aviationweather.gov (public weather). To ask what we
-hold or to have something deleted, write to support@autogatetogate.com. You can ask us what we hold about you, have it corrected or deleted, or object to its use; if you are in the EU, the EEA, the UK or Switzerland you can also complain to your data-protection authority.</p>
-</article>
-<article>
-<h2>Third parties named here</h2>
-<p>SimBrief is a Navigraph service; Navigraph's own privacy policy covers requests to SimBrief. ElevenLabs (optional voice
-engine, your own account) processes the text of spoken lines under its own terms and privacy policy. Gumroad processes
-payments and license checks under its own privacy policy. Cloudflare hosts the report server. FlyByWire and Microsoft / Asobo
-receive nothing from GateToGate; GateToGate only talks to their software on your PC through the simulator.</p>
+<p>Everywhere else it is on until you turn it off.</p>
+<p>GateToGate takes your country from the <strong>"Country or region" setting of your Windows account</strong> (Windows Settings → Time &amp;
+language → Language &amp; region). It reads that setting on your PC each time it starts. It does not look up where you are,
+and your country is <strong>not sent</strong> to us or to anyone else: it is not part of the problem report or of any other request.
+A country changed in Windows counts from the next time GateToGate starts. If Windows gives no country (a region such as
+"World", for example, or a Windows that cannot tell), GateToGate treats that like the countries above: off until you turn
+it on.</p>
+<p>Only your own switch turns the report on: no update and no reset of the settings does.</p>
+<p>If <code>settings.json</code> cannot be read when GateToGate starts (a typo in a hand edit, for example <code>"false"</code> in quotes), it is replaced by the default settings, but the defaults never decide about problem reports for you: if the unreadable file still says they are off, they stay off. Otherwise nothing is sent in that run and a waiting report is kept, neither sent nor deleted, until you choose on or off in Settings; without a choice the default for your country (on, or off in the countries listed above) applies again from the next start. GateToGate tells you when this happens.</p>
+</details>
 </article>
 <article>
 <h2>Changes</h2>
 <p>We update this notice when GateToGate starts or stops sending something, in the same release. Last updated: December 13, 2026.</p>
 </article>
-
   <footer>
     <p>GateToGate is an independent add-on. It is not affiliated with or endorsed by Microsoft, Asobo Studio, Airbus or FlyByWire Simulations. Microsoft Flight Simulator is a trademark of Microsoft.</p>
     <p><a href="privacy.html">Privacy</a> · <a href="mailto:support@autogatetogate.com">support@autogatetogate.com</a></p>
