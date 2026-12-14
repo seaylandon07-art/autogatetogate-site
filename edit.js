@@ -12,7 +12,7 @@
     return c.textContent.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim();
   }
   var els = document.querySelectorAll('main h1, main h2, main h3, main p:not(.wordmark), main li, main td, main summary, .nav a.link, a.btn');
-  var originals = {}, n = 0;
+  var originals = {}, n = 0, PAD = Math.max(2, String(els.length).length);   // ids must stay unique on long pages (privacy has 200+)
   document.documentElement.classList.add('editing');
   Array.prototype.forEach.call(document.querySelectorAll('main details'), function (d) { d.open = true; });   // fold-outs stay open while editing
   Array.prototype.forEach.call(document.querySelectorAll('main summary'), function (s) {
@@ -21,7 +21,7 @@
   });
   Array.prototype.forEach.call(els, function (el) {
     if (el.closest('footer')) return;
-    var id = el.getAttribute('data-edit') || 't' + ('0' + (++n)).slice(-2);   // pre-set ids keep the numbering stable when new text is added
+    var id = el.getAttribute('data-edit') || 't' + String(++n).padStart(PAD, '0');   // pre-set ids keep the numbering stable when new text is added
     el.setAttribute('data-edit', id); el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'true');
     originals[id] = { html: el.innerHTML, text: clean(el) };
     if (store[id] != null) el.innerHTML = store[id];
@@ -40,11 +40,12 @@
   });
   document.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !a.closest('.editbar')) e.preventDefault(); }, true);
 
-  var onInfo = /info\.html$/.test(location.pathname);
+  var here = /info\.html$/.test(location.pathname) ? 'info.html' : /privacy\.html$/.test(location.pathname) ? 'privacy.html' : 'index.html';
+  function tab(href, label) { return '<a href="' + href + '?edit"' + (href === here ? ' aria-current="page"' : '') + '>' + label + '</a> '; }
   var bar = document.createElement('div'); bar.className = 'editbar';
   bar.innerHTML = '<span><b>Edit mode.</b> Click any text and type. <span id="ecount"></span></span>' +
     '<button type="button" id="ecopy">Copy my edits</button><button type="button" class="quiet" id="ereset">Reset</button>' +
-    '<span class="go">Edit page: <a href="index.html?edit"' + (onInfo ? '' : ' aria-current="page"') + '>Home</a> <a href="info.html?edit"' + (onInfo ? ' aria-current="page"' : '') + '>Info</a> <a href="' + (onInfo ? 'info.html' : 'index.html') + '">Exit edit mode</a></span>';
+    '<span class="go">Edit page: ' + tab('index.html', 'Home') + tab('info.html', 'Info') + tab('privacy.html', 'Privacy') + '<a href="' + here + '">Exit edit mode</a></span>';
   document.body.appendChild(bar);
   function changed() { return Object.keys(originals).filter(function (id) { var el = document.querySelector('[data-edit="' + id + '"]'); return clean(el) !== originals[id].text; }); }
   function count() { var c = changed().length; document.getElementById('ecount').textContent = c ? c + (c === 1 ? ' change' : ' changes') + ' so far.' : 'No changes yet.'; }
