@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 <div class="still" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
       <li data-edit="v6"><b>One aircraft at launch.</b> GateToGate launches with the FlyByWire A32NX, the aircraft it has been tuned and tested on. New aircraft will be added in future updates.</li>
       <li data-edit="v7"><b>Less tested.</b> Unusual airports and rare failures have had less time in the sim, but are still actively being tested and worked on daily.</li>
       <li data-edit="v8"><b>Updated often.</b> Fixes arrive as updates you install with one click, and your settings are kept. You can also join our <a href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Discord</a> for update news and any questions or concerns you may have.</li>
-      <li data-edit="v9"><b>Tell us what breaks.</b> After each flight, GateToGate can send us an anonymous problem report so we can find and fix what went wrong. It never includes your name, user names, license key or anything else that identifies you, and you can turn it off in Settings (in the EU, the UK, Iceland, Liechtenstein, Norway and Switzerland it stays off until you turn it on). See the <a href="privacy.html">Privacy page</a> for exactly what it holds. For help with a flight, the Send logs button zips that flight's logs so you can attach them to a ticket in our <a href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Discord</a>.</li>
+      <li data-edit="v9"><b>Tell us what breaks.</b> After each flight GateToGate can send us an anonymous problem report, so we can fix what went wrong. Nothing in it identifies you, and you can turn it off in Settings (<a href="privacy.html">details</a>). For help with a flight, Send logs zips its logs for a ticket in our <a href="https://discord.gg/DQbXSznPA" target="_blank" rel="noopener">Discord</a>.</li>
     </ul>
   </article>
 
@@ -141,7 +141,7 @@
     <h3>Taking over</h3>
     <p>Press your bound hotkey (M by default) at any point to fly the aircraft yourself. Click Resume to hand it back, and GateToGate picks the flight up from where the aircraft is.</p>
     <h3>Flying a FlyByWire aircraft</h3>
-    <p>Start FlyByWire SimBridge before you load the flight. FlyByWire is not a partner mod. We wanted to showcase how the autopilot could handle adverse flight conditions, and through research we found that FlyByWire paired with GSX would be a great opportunity to show what GateToGate is capable of.</p>
+    <p>Start FlyByWire SimBridge before you load the flight: GateToGate uses it to load your route into the MCDU. FlyByWire is not a partner. We chose the A32NX because its systems are deep enough to show what GateToGate can do.</p>
   </article>
 
   <article id="performance">
@@ -150,7 +150,7 @@
     <ul>
       <li><b>Meant to keep the frames high and the load low.</b> No extra scenery, effects or aircraft systems are loaded into the sim.</li>
       <li><b>In the background.</b> It runs in the system tray and closes itself automatically when Microsoft Flight Simulator closes.</li>
-      <li><b>Long flights.</b> Speed the cruise up, then drop back to real time for the descent. This may impact performance, and if you choose to skip flight (skip to descent) you will have to reload into the session, so expect a brief loading screen before continuing the flight.</li>
+      <li><b>Long flights.</b> Speed the cruise up, then drop back to real time for the descent; a faster sim rate can cost some frame rate. If you skip the cruise and jump to the descent, the sim reloads the flight, so expect a brief loading screen before it carries on.</li>
     </ul>
   </article>
 

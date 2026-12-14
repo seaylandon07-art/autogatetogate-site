@@ -42,7 +42,8 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; line-height: 
 h1 { font-size: clamp(54px, 8.4vw, 128px); letter-spacing: -.01em; }
 h2 { font-size: clamp(40px, 5.6vw, 84px); }
 p { margin: 0; text-shadow: 0 1px 16px rgba(5,13,28,.7); }
-.phase { font-family: var(--mono); font-size: 13.5px; color: var(--cyan); margin-bottom: 14px; }
+.phase { font-family: var(--mono); font-size: 13.5px; color: var(--cyan); margin-bottom: 14px; text-wrap: balance; }
+.hero .phase { padding: 3px 12px; border-radius: 999px; background: rgba(5,13,28,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .sub { margin-top: 18px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 20px); color: #dfe8f3; }
 .hero { min-height: 100vh; justify-content: flex-end; padding-bottom: 11vh; }
 .hero .actions { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -92,6 +93,7 @@ footer a { color: var(--paper); }
   .cards { grid-template-columns: 1fr; }
   .moment { min-height: 80vh; }
   .wordmark { letter-spacing: .06em; }
+  .hero .phase { font-size: 11.5px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -105,6 +107,7 @@ footer a { color: var(--paper); }
 .jump { margin: 30px 0 0; padding: 0; list-style: none; display: flex; gap: 10px; flex-wrap: wrap; }
 .jump a { display: block; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); color: var(--paper); text-decoration: none; font-size: 15px; }
 .jump a:hover { border-color: var(--cyan); }
+.doc .jump li { padding: 0; border: 0; }
 .doc article { margin-top: 64px; padding-top: 30px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
 .doc h2 { font-size: clamp(38px, 4.6vw, 60px); margin-bottom: 16px; }
 .doc h3 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.05; margin: 34px 0 10px; }
@@ -137,7 +140,7 @@ footer a { color: var(--paper); }
 .doc .jump a { color: var(--paper); }
 
 /* buy card, in the arrival section: the button opens Gumroad's checkout over the page */
-.arrival { padding-bottom: 150px; }
+.arrival { padding-bottom: 190px; }
 .buy { margin-top: 30px; width: min(420px, 100%); padding: 26px 26px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); text-align: left; }
 .buy p, .buy li { text-shadow: none; }
 .buy-tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--cyan); border-radius: 999px; background: rgba(60,200,255,.12); font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--paper); }
@@ -150,7 +153,7 @@ footer a { color: var(--paper); }
 .arrival .buy .buy-btn { display: block; margin-top: 18px; padding: 13px 20px 14px; font-size: 21px; text-align: center; }
 .buy-note { margin-top: 12px; font-size: 13px; color: var(--mute); text-align: center; }
 .buy-note a { color: var(--paper); }
-@media (max-width: 820px) { .buy-price { font-size: 64px; } .buy-price .once { display: block; margin: 8px 0 0; vertical-align: 0; } }
+@media (max-width: 820px) { .buy-tag { font-size: 11.5px; letter-spacing: .02em; white-space: nowrap; } .arrival { padding-bottom: 230px; } .buy-price { font-size: 64px; } .buy-price .once { display: block; margin: 8px 0 0; vertical-align: 0; } }
 
 .buy-btn.soon, .buy-btn.soon:hover { opacity: .45; cursor: not-allowed; background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
