@@ -11,9 +11,14 @@
     Array.prototype.forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); });
     return c.textContent.replace(/ /g, ' ').replace(/[ \t]+/g, ' ').trim();
   }
-  var els = document.querySelectorAll('main h1, main h2, main h3, main p:not(.wordmark), main li, .nav a.link, a.btn');
+  var els = document.querySelectorAll('main h1, main h2, main h3, main p:not(.wordmark), main li, main td, main summary, .nav a.link, a.btn');
   var originals = {}, n = 0;
   document.documentElement.classList.add('editing');
+  Array.prototype.forEach.call(document.querySelectorAll('main details'), function (d) { d.open = true; });   // fold-outs stay open while editing
+  Array.prototype.forEach.call(document.querySelectorAll('main summary'), function (s) {
+    s.addEventListener('click', function (e) { e.preventDefault(); });
+    s.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); document.execCommand('insertText', false, ' '); } });
+  });
   Array.prototype.forEach.call(els, function (el) {
     if (el.closest('footer')) return;
     var id = el.getAttribute('data-edit') || 't' + ('0' + (++n)).slice(-2);   // pre-set ids keep the numbering stable when new text is added
