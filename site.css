@@ -157,3 +157,28 @@ footer a { color: var(--paper); }
 
 .buy-btn.soon, .buy-btn.soon:hover { opacity: .45; cursor: not-allowed; background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
+
+.hero { padding-top: 100px; }
+.hero .terms { margin-top: 16px; font-size: 14px; text-wrap: balance; }
+.hero .badge { margin-top: 12px; background: rgba(5,13,28,.65); }
+.panel-demo, .faq { width: min(1040px,100%); margin: 32px 0 0; text-align: left; border-radius: 18px; border: 1px solid var(--line); padding: clamp(18px,3vw,36px); background: rgba(8,18,36,.87); }
+.panel-demo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); align-items: center; gap: 30px; }
+.panel-demo img { width: 100%; height: auto; border-radius: 8px; }
+.panel-demo h3, .faq h3 { font: 700 32px/1.1 var(--display); margin: 0 0 16px; }
+.panel-demo p, .faq p { color: #d5dfec; font-size: 16px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { padding: 15px 0; cursor: pointer; font-weight: bold; }
+.faq summary::marker, .faq summary:hover { color: var(--cyan); }
+.faq summary:focus-visible { outline: 2px solid var(--cyan); }
+.faq p { max-width: 75ch; margin-bottom: 18px; }
+@media (max-width: 820px) {
+  .panel-demo { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .hero .phase { white-space: normal; }
+  .hero .actions { gap: 10px; }
+  .hero .btn { padding-inline: 14px; font-size: 17px; }
+  .hero .terms { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .hero .actions { flex-direction: column; }
+  .hero h1 { font-size: 46px; }
+}
